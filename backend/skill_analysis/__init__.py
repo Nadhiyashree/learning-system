@@ -1,2 +1,0 @@
-"""Skill gap analysis module."""
-
