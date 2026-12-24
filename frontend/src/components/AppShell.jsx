@@ -9,7 +9,7 @@ export default function AppShell() {
     <div className="app-shell">
       <Sidebar open={menuOpen} onNavigate={() => setMenuOpen(false)} />
       <div className="main-column">
-        <Navbar onMenuClick={() => setMenuOpen(true)} />
+        <Navbar onMenuClick={() => setMenuOpen(true)} menuOpen={menuOpen} />
         <main className="page-content"><Outlet /></main>
         <footer className="app-footer"><span>© {new Date().getFullYear()} Skillpath</span><span>Made for your next chapter <b>✦</b></span></footer>
       </div>

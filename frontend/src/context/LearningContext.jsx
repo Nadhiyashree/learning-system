@@ -49,11 +49,14 @@ export function LearningProvider({ children }) {
     login: (email, name) => setState((current) => ({
       ...current,
       user: { email, name: name || current.learner.name, role: 'learner' },
+      learner: { ...current.learner, email },
     })),
     register: (name, email) => setState((current) => ({
       ...current,
       user: { email, name, role: 'learner' },
-      learner: { ...current.learner, name, email },
+      learner: { ...initialLearner, name, email },
+      courses: initialCourses,
+      activity: initialActivity,
     })),
     logout: () => setState((current) => ({ ...current, user: null })),
     updateLearner: (updates) => setState((current) => ({
